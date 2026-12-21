@@ -12,7 +12,7 @@
 * Simulation tick period 
 * TODO: adjust the simulation tick period as needed for the plant simulation
 */
-#define TICK_PERIOD_MS   3 //impostiamo il valore minimo affinché risulti TICK_PERIOD/3>=1 tick ovvero 1ms
+#define TICK_PERIOD_MS   3 //Il nostro interesse è avere il valore più basso possibile tale che il periodo dei task acquisition e home sia pari ad almeno 1 tick (ovvero 1 ms essendo il tickrate nel config di freertos pari a 1khz)
 #define TICK_PERIOD      pdMS_TO_TICKS(TICK_PERIOD_MS)
 
 /*
