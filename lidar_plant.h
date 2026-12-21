@@ -12,7 +12,7 @@
 * Simulation tick period 
 * TODO: adjust the simulation tick period as needed for the plant simulation
 */
-#define TICK_PERIOD_MS   3 //era impostato a 5, ma nella soluzione era 3000ns quindi impostiamo così per ora
+#define TICK_PERIOD_MS   3 //impostiamo il valore minimo affinché risulti TICK_PERIOD/3>=1 tick ovvero 1ms
 #define TICK_PERIOD      pdMS_TO_TICKS(TICK_PERIOD_MS)
 
 /*
