@@ -286,7 +286,7 @@ int main(int argc, char *argv[]){
 	// Acquisition thread
 	// TODO: configure and create the acquisition thread
 	th_acquisition.index = 2;
-	th_acquisition.period = TICK_PERIOD/3;
+	th_acquisition.period = TICK_PERIOD/3; //Facciamo in modo che a velocità massima ci siano almeno 3 campioni di slit e home slit, così da avere una lettura accurata dei fronti di salita non soggetta a ritardi
 	th_acquisition.priority = tskIDLE_PRIORITY + 3;
 
 	if (xTaskCreate(acquisition_task, "acquisition", TASK_STACK_SIZE, &th_acquisition, th_acquisition.priority, NULL) != pdPASS) {
@@ -297,7 +297,7 @@ int main(int argc, char *argv[]){
 	// Safety thread 
 	// TODO: configure and create the safety thread
 	th_safety.index = 3;
-	th_safety.period = TICK_PERIOD/3;
+	th_safety.period = TICK_PERIOD/3; //Stesso periodo di Acquisition
 	th_safety.priority = tskIDLE_PRIORITY + 3; //Stessa priorità di acquisition 
 
 	if (xTaskCreate(safety_task, "safety", TASK_STACK_SIZE, &th_safety, th_safety.priority, NULL) != pdPASS) {
